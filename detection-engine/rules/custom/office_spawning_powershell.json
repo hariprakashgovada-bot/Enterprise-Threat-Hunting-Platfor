@@ -1,0 +1,24 @@
+{
+  "rule_id": "TH-005",
+  "rule_name": "Suspicious Office Application Spawning PowerShell",
+  "description": "Detects PowerShell processes launched by Microsoft Office applications.",
+  "severity": "high",
+  "event_type": "process_creation",
+  "conditions": {
+    "process_name": [
+      "powershell.exe",
+      "pwsh.exe"
+    ],
+    "parent_process_name": [
+      "winword.exe",
+      "excel.exe",
+      "powerpnt.exe",
+      "outlook.exe"
+    ]
+  },
+  "mitre": {
+    "tactic": "Execution",
+    "technique_id": "T1059.001",
+    "technique_name": "PowerShell"
+  }
+}

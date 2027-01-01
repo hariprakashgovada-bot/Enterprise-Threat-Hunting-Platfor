@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "event_id": "SAMPLE-001",
+      "timestamp": "2026-11-25T09:00:00Z",
+      "hostname": "WIN-CLIENT-01",
+      "username": "student",
+      "event_type": "process_creation",
+      "process_name": "notepad.exe",
+      "parent_process_name": "explorer.exe",
+      "command_line": "notepad.exe",
+      "severity": "low",
+      "description": "Normal Notepad application execution"
+    },
+    {
+      "event_id": "SAMPLE-002",
+      "timestamp": "2026-11-25T09:05:00Z",
+      "hostname": "WIN-CLIENT-01",
+      "username": "student",
+      "event_type": "process_creation",
+      "process_name": "chrome.exe",
+      "parent_process_name": "explorer.exe",
+      "command_line": "chrome.exe",
+      "severity": "low",
+      "description": "Normal browser execution"
+    }
+  ]
+}

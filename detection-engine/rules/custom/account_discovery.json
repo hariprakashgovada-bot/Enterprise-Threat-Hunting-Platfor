@@ -1,0 +1,20 @@
+{
+  "rule_id": "TH-003",
+  "rule_name": "Suspicious Account Discovery",
+  "description": "Detects commands commonly used to discover local or domain accounts.",
+  "severity": "medium",
+  "event_type": "process_creation",
+  "conditions": {
+    "process_name": ["net.exe", "net1.exe"],
+    "command_line_contains": [
+      "user",
+      "localgroup",
+      "group"
+    ]
+  },
+  "mitre": {
+    "tactic": "Discovery",
+    "technique_id": "T1087",
+    "technique_name": "Account Discovery"
+  }
+}

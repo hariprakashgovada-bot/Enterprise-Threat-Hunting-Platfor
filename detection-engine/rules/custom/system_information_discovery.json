@@ -1,0 +1,19 @@
+{
+  "rule_id": "TH-004",
+  "rule_name": "System Information Discovery",
+  "description": "Detects commands commonly used to discover host and operating system information.",
+  "severity": "low",
+  "event_type": "process_creation",
+  "conditions": {
+    "process_name": ["systeminfo.exe", "hostname.exe"],
+    "command_line_contains": [
+      "systeminfo",
+      "hostname"
+    ]
+  },
+  "mitre": {
+    "tactic": "Discovery",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery"
+  }
+}

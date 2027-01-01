@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "event_id": "SIM-001",
+      "timestamp": "2026-11-25T10:00:00Z",
+      "hostname": "WIN-CLIENT-02",
+      "username": "analyst",
+      "event_type": "process_creation",
+      "process_name": "powershell.exe",
+      "parent_process_name": "winword.exe",
+      "command_line": "powershell.exe -EncodedCommand SAFE_SIMULATION",
+      "severity": "high",
+      "description": "Simulated encoded PowerShell execution"
+    },
+    {
+      "event_id": "SIM-002",
+      "timestamp": "2026-11-25T10:05:00Z",
+      "hostname": "WIN-CLIENT-02",
+      "username": "analyst",
+      "event_type": "process_creation",
+      "process_name": "powershell.exe",
+      "parent_process_name": "cmd.exe",
+      "command_line": "powershell.exe -ExecutionPolicy Bypass -Command SAFE_SIMULATION",
+      "severity": "high",
+      "description": "Simulated PowerShell execution with bypass option"
+    },
+    {
+      "event_id": "SIM-003",
+      "timestamp": "2026-11-25T10:10:00Z",
+      "hostname": "WIN-CLIENT-03",
+      "username": "admin",
+      "event_type": "process_creation",
+      "process_name": "cmd.exe",
+      "parent_process_name": "explorer.exe",
+      "command_line": "cmd.exe /c whoami",
+      "severity": "medium",
+      "description": "Simulated command-line identity discovery"
+    }
+  ]
+}

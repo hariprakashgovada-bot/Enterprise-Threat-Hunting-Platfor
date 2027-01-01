@@ -1,0 +1,99 @@
+
+{
+  "techniques": [
+    {
+      "technique_id": "T1059.001",
+      "technique_name": "PowerShell",
+      "tactic": "Execution",
+      "platforms": ["Windows"],
+      "description": "Adversaries may abuse PowerShell commands and scripts to execute malicious instructions on Windows systems.",
+      "data_sources": [
+        "Process Creation",
+        "Command Execution",
+        "Command-Line Logging"
+      ],
+      "detection_indicators": [
+        "powershell.exe",
+        "pwsh.exe",
+        "-EncodedCommand",
+        "-ExecutionPolicy Bypass",
+        "DownloadString",
+        "Invoke-Expression",
+        "Office applications spawning PowerShell"
+      ],
+      "associated_rules": ["TH-001", "TH-005"]
+    },
+    {
+      "technique_id": "T1562.001",
+      "technique_name": "Disable or Modify Tools",
+      "tactic": "Defense Evasion",
+      "platforms": ["Windows"],
+      "description": "Detects attempts to weaken or modify Windows Defender security protections.",
+      "data_sources": [
+        "Process Creation",
+        "Command Execution",
+        "Command-Line Logging"
+      ],
+      "detection_indicators": [
+        "Set-MpPreference",
+        "DisableRealtimeMonitoring",
+        "DisableBehaviorMonitoring",
+        "Add-MpPreference"
+      ],
+      "associated_rules": ["TH-002"]
+    },
+    {
+      "technique_id": "T1087",
+      "technique_name": "Account Discovery",
+      "tactic": "Discovery",
+      "platforms": ["Windows"],
+      "description": "Detects commands used to discover local or domain accounts.",
+      "data_sources": [
+        "Process Creation",
+        "Command Execution",
+        "Command-Line Logging"
+      ],
+      "detection_indicators": [
+        "net user",
+        "net localgroup",
+        "net group"
+      ],
+      "associated_rules": ["TH-003"]
+    },
+    {
+      "technique_id": "T1082",
+      "technique_name": "System Information Discovery",
+      "tactic": "Discovery",
+      "platforms": ["Windows"],
+      "description": "Detects commands used to discover host and operating system information.",
+      "data_sources": [
+        "Process Creation",
+        "Command Execution",
+        "Command-Line Logging"
+      ],
+      "detection_indicators": [
+        "systeminfo",
+        "hostname"
+      ],
+      "associated_rules": ["TH-004"]
+    },
+    {
+      "technique_id": "T1033",
+      "technique_name": "System Owner/User Discovery",
+      "tactic": "Discovery",
+      "platforms": ["Windows"],
+      "description": "Adversaries may use system owner or user discovery techniques to identify the primary user or users of a system.",
+      "data_sources": [
+        "Process Creation",
+        "Command Execution",
+        "Command-Line Logging"
+      ],
+      "detection_indicators": [
+        "whoami",
+        "username",
+        "user identity discovery"
+      ],
+      "associated_rules": []
+    }
+  ]
+}
